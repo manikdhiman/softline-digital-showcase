@@ -79,21 +79,15 @@ function ProductDetail() {
           <p className="mt-4 text-xl text-primary/90 font-medium">{product.tagline}</p>
           <p className="mt-5 text-muted-foreground text-lg">{product.description}</p>
 
-          <div className="mt-8">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              Available variants
-            </h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {product.variants.map((v: string) => (
-                <span
-                  key={v}
-                  className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium"
-                >
-                  {v}
-                </span>
-              ))}
-            </div>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            {product.specs.map((s) => (
+              <div key={s.label} className="rounded-xl border border-border bg-card px-4 py-3">
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{s.label}</div>
+                <div className="text-sm font-semibold mt-1">{s.value}</div>
+              </div>
+            ))}
           </div>
+
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-primary">
