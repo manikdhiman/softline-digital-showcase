@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, ArrowLeft, Check } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { getProduct, products } from "@/data/products";
+import { getProduct, products, type Product } from "@/data/products";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 function ProductDetail() {
-  const { product } = Route.useLoaderData();
+  const { product } = Route.useLoaderData() as { product: Product };
   const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   return (
@@ -79,21 +79,15 @@ function ProductDetail() {
           <p className="mt-4 text-xl text-primary/90 font-medium">{product.tagline}</p>
           <p className="mt-5 text-muted-foreground text-lg">{product.description}</p>
 
-          <div className="mt-8">
-            <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-              Available variants
-            </h3>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {product.variants.map((v: string) => (
-                <span
-                  key={v}
-                  className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium"
-                >
-                  {v}
-                </span>
-              ))}
-            </div>
+          <div className="mt-8 grid grid-cols-2 gap-3">
+            {product.specs.map((s) => (
+              <div key={s.label} className="rounded-xl border border-border bg-card px-4 py-3">
+                <div className="text-[10px] uppercase tracking-widest text-muted-foreground">{s.label}</div>
+                <div className="text-sm font-semibold mt-1">{s.value}</div>
+              </div>
+            ))}
           </div>
+
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-primary">
@@ -107,11 +101,50 @@ function ProductDetail() {
       </section>
 
       <section className="container-page pb-16">
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <div className="text-xs uppercase tracking-widest text-primary font-semibold">Variants</div>
+            <h2 className="mt-2 text-3xl md:text-4xl font-bold">Choose the right {product.name.toLowerCase()}</h2>
+          </div>
+          <div className="text-sm text-muted-foreground hidden sm:block">{product.variants.length} models available</div>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          {product.variants.map((v) => (
+            <div key={v.name} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] transition-all">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-lg font-bold">{v.name}</div>
+                  <div className="text-sm text-primary/90">{v.highlight}</div>
+                </div>
+                <div className="text-right">
+                  {v.capacity && <div className="text-xs text-muted-foreground">Capacity</div>}
+                  {v.capacity && <div className="text-sm font-semibold">{v.capacity}</div>}
+                  {v.power && <div className="text-xs text-muted-foreground mt-1">Power {v.power}</div>}
+                </div>
+              </div>
+              <ul className="mt-4 grid grid-cols-2 gap-2">
+                {v.specs.map((s) => (
+                  <li key={s} className="flex items-start gap-2 text-xs text-muted-foreground">
+                    <Check className="h-3.5 w-3.5 mt-0.5 text-primary flex-shrink-0" />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="mt-5 inline-flex items-center text-sm font-semibold text-primary">
+                Enquire about this variant <ArrowRight className="h-4 w-4 ml-1" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-page pb-16">
         <div className="rounded-3xl border border-border bg-card p-8 md:p-10 shadow-[var(--shadow-soft)]">
           <h2 className="text-2xl md:text-3xl font-bold">Key features</h2>
           <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {product.features.map((f: string) => (
+            {product.features.map((f) => (
               <li key={f} className="flex items-start gap-3">
+
                 <div className="h-8 w-8 rounded-lg bg-primary-soft text-primary grid place-items-center flex-shrink-0">
                   <Check className="h-4 w-4" />
                 </div>

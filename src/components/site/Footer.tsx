@@ -45,9 +45,12 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li><Link to="/about" className="hover:text-primary">About Us</Link></li>
             <li><Link to="/products" className="hover:text-primary">All Products</Link></li>
+            <li><Link to="/network" className="hover:text-primary">Dealer Network</Link></li>
+            <li><Link to="/support" className="hover:text-primary">Support & Service</Link></li>
             <li><Link to="/contact" className="hover:text-primary">Contact</Link></li>
             <li><Link to="/contact" className="hover:text-primary">Become a Dealer</Link></li>
           </ul>
+
         </div>
 
         <div>
