@@ -101,11 +101,50 @@ function ProductDetail() {
       </section>
 
       <section className="container-page pb-16">
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <div className="text-xs uppercase tracking-widest text-primary font-semibold">Variants</div>
+            <h2 className="mt-2 text-3xl md:text-4xl font-bold">Choose the right {product.name.toLowerCase()}</h2>
+          </div>
+          <div className="text-sm text-muted-foreground hidden sm:block">{product.variants.length} models available</div>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          {product.variants.map((v) => (
+            <div key={v.name} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] transition-all">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="text-lg font-bold">{v.name}</div>
+                  <div className="text-sm text-primary/90">{v.highlight}</div>
+                </div>
+                <div className="text-right">
+                  {v.capacity && <div className="text-xs text-muted-foreground">Capacity</div>}
+                  {v.capacity && <div className="text-sm font-semibold">{v.capacity}</div>}
+                  {v.power && <div className="text-xs text-muted-foreground mt-1">Power {v.power}</div>}
+                </div>
+              </div>
+              <ul className="mt-4 grid grid-cols-2 gap-2">
+                {v.specs.map((s) => (
+                  <li key={s} className="flex items-start gap-2 text-xs text-muted-foreground">
+                    <Check className="h-3.5 w-3.5 mt-0.5 text-primary flex-shrink-0" />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="mt-5 inline-flex items-center text-sm font-semibold text-primary">
+                Enquire about this variant <ArrowRight className="h-4 w-4 ml-1" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-page pb-16">
         <div className="rounded-3xl border border-border bg-card p-8 md:p-10 shadow-[var(--shadow-soft)]">
           <h2 className="text-2xl md:text-3xl font-bold">Key features</h2>
           <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {product.features.map((f: string) => (
+            {product.features.map((f) => (
               <li key={f} className="flex items-start gap-3">
+
                 <div className="h-8 w-8 rounded-lg bg-primary-soft text-primary grid place-items-center flex-shrink-0">
                   <Check className="h-4 w-4" />
                 </div>
