@@ -3,13 +3,16 @@ import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { products } from "@/data/products";
 
-type NavLink = { to: "/" | "/about" | "/products" | "/contact"; label: string; hasDropdown?: boolean };
+type NavLink = { to: "/" | "/about" | "/products" | "/network" | "/support" | "/contact"; label: string; hasDropdown?: boolean };
 const navLinks: NavLink[] = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/products", label: "Products", hasDropdown: true },
+  { to: "/network", label: "Network" },
+  { to: "/support", label: "Support" },
   { to: "/contact", label: "Contact" },
 ];
+
 
 export function Header() {
   const [open, setOpen] = useState(false);
