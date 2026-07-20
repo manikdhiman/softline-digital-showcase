@@ -84,7 +84,7 @@ function ProductDetail() {
               Available variants
             </h3>
             <div className="mt-3 flex flex-wrap gap-2">
-              {product.variants.map((v) => (
+              {product.variants.map((v: string) => (
                 <span
                   key={v}
                   className="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium"
@@ -110,7 +110,7 @@ function ProductDetail() {
         <div className="rounded-3xl border border-border bg-card p-8 md:p-10 shadow-[var(--shadow-soft)]">
           <h2 className="text-2xl md:text-3xl font-bold">Key features</h2>
           <ul className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {product.features.map((f) => (
+            {product.features.map((f: string) => (
               <li key={f} className="flex items-start gap-3">
                 <div className="h-8 w-8 rounded-lg bg-primary-soft text-primary grid place-items-center flex-shrink-0">
                   <Check className="h-4 w-4" />
