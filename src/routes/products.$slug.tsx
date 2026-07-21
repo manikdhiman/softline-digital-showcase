@@ -103,36 +103,52 @@ function ProductDetail() {
       <section className="container-page pb-16">
         <div className="flex items-end justify-between mb-6">
           <div>
-            <div className="text-xs uppercase tracking-widest text-primary font-semibold">Variants</div>
-            <h2 className="mt-2 text-3xl md:text-4xl font-bold">Choose the right {product.name.toLowerCase()}</h2>
+            <div className="text-xs uppercase tracking-widest text-primary font-semibold">Models</div>
+            <h2 className="mt-2 text-3xl md:text-4xl font-bold">Choose your {product.name.toLowerCase().replace(/s$/, "")}</h2>
+            <p className="mt-2 text-muted-foreground max-w-xl">Pick the model that fits your home. Enquire and our team will connect you with the nearest dealer.</p>
           </div>
           <div className="text-sm text-muted-foreground hidden sm:block">{product.variants.length} models available</div>
         </div>
-        <div className="grid md:grid-cols-2 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {product.variants.map((v) => (
-            <div key={v.name} className="rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] transition-all">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-lg font-bold">{v.name}</div>
-                  <div className="text-sm text-primary/90">{v.highlight}</div>
-                </div>
-                <div className="text-right">
-                  {v.capacity && <div className="text-xs text-muted-foreground">Capacity</div>}
-                  {v.capacity && <div className="text-sm font-semibold">{v.capacity}</div>}
-                  {v.power && <div className="text-xs text-muted-foreground mt-1">Power {v.power}</div>}
-                </div>
+            <div key={v.name} className="group flex flex-col rounded-3xl border border-border bg-card overflow-hidden shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] hover:-translate-y-1 transition-all">
+              <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary-soft to-surface-soft">
+                <img
+                  src={product.image}
+                  alt={v.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                {v.capacity && (
+                  <div className="absolute top-3 left-3 rounded-full bg-background/90 backdrop-blur px-3 py-1 text-xs font-semibold border border-border">
+                    {v.capacity}
+                  </div>
+                )}
+                {v.power && (
+                  <div className="absolute top-3 right-3 rounded-full bg-primary text-primary-foreground px-3 py-1 text-xs font-semibold">
+                    {v.power}
+                  </div>
+                )}
               </div>
-              <ul className="mt-4 grid grid-cols-2 gap-2">
-                {v.specs.map((s) => (
-                  <li key={s} className="flex items-start gap-2 text-xs text-muted-foreground">
-                    <Check className="h-3.5 w-3.5 mt-0.5 text-primary flex-shrink-0" />
-                    <span>{s}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link to="/contact" className="mt-5 inline-flex items-center text-sm font-semibold text-primary">
-                Enquire about this variant <ArrowRight className="h-4 w-4 ml-1" />
-              </Link>
+              <div className="flex flex-col flex-1 p-5">
+                <div className="text-lg font-bold">{v.name}</div>
+                <div className="text-sm text-primary/90 mt-1">{v.highlight}</div>
+                <ul className="mt-4 space-y-1.5 flex-1">
+                  {v.specs.map((s) => (
+                    <li key={s} className="flex items-start gap-2 text-xs text-muted-foreground">
+                      <Check className="h-3.5 w-3.5 mt-0.5 text-primary flex-shrink-0" />
+                      <span>{s}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  to="/contact"
+                  search={{ product: product.name, model: v.name }}
+                  className="btn-primary mt-5 w-full justify-center"
+                >
+                  Enquire now <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           ))}
         </div>
