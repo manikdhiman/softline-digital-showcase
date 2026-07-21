@@ -3,7 +3,13 @@ import { useState } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 
+type ContactSearch = { product?: string; model?: string };
+
 export const Route = createFileRoute("/contact")({
+  validateSearch: (search: Record<string, unknown>): ContactSearch => ({
+    product: typeof search.product === "string" ? search.product : undefined,
+    model: typeof search.model === "string" ? search.model : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Contact Softline Industries" },
@@ -22,7 +28,13 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+  const { product, model } = Route.useSearch();
   const [sent, setSent] = useState(false);
+
+  const prefillMessage = product
+    ? `Hi Softline team, I'd like to enquire about the ${product}${model ? ` — ${model}` : ""}. Please share pricing and nearest dealer details.`
+    : "";
+
   return (
     <SiteLayout>
       <section className="container-page pt-16 pb-10">
@@ -87,12 +99,23 @@ function ContactPage() {
           ) : (
             <>
               <h2 className="text-2xl font-bold">Send us a message</h2>
+              {product && (
+                <div className="mt-4 rounded-xl border border-primary/30 bg-primary-soft/60 px-4 py-3 text-sm">
+                  <div className="text-xs uppercase tracking-widest text-primary font-semibold">Enquiring about</div>
+                  <div className="mt-1 font-semibold">{product}{model ? ` — ${model}` : ""}</div>
+                </div>
+              )}
               <div className="mt-6 grid sm:grid-cols-2 gap-4">
                 <Field label="Full name" name="name" required />
                 <Field label="Phone" name="phone" type="tel" required />
                 <Field label="Email" name="email" type="email" className="sm:col-span-2" />
                 <Field label="City" name="city" />
-                <Field label="Enquiry type" name="type" placeholder="Product / Dealer / Service" />
+                <Field
+                  label="Enquiry type"
+                  name="type"
+                  placeholder="Product / Dealer / Service"
+                  defaultValue={product ? "Product" : undefined}
+                />
               </div>
               <div className="mt-4">
                 <label className="text-sm font-medium">Message</label>
@@ -100,6 +123,7 @@ function ContactPage() {
                   name="message"
                   rows={5}
                   required
+                  defaultValue={prefillMessage}
                   className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                 />
               </div>
@@ -121,6 +145,7 @@ function Field({
   required,
   placeholder,
   className,
+  defaultValue,
 }: {
   label: string;
   name: string;
@@ -128,6 +153,7 @@ function Field({
   required?: boolean;
   placeholder?: string;
   className?: string;
+  defaultValue?: string;
 }) {
   return (
     <div className={className}>
@@ -139,6 +165,7 @@ function Field({
         type={type}
         required={required}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         className="mt-1.5 w-full rounded-xl border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
       />
     </div>
