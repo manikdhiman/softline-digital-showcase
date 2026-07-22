@@ -1,9 +1,33 @@
-import cooler from "@/assets/product-cooler.jpg";
 import tv from "@/assets/product-led-tv.jpg";
 import grinder from "@/assets/product-grinder.jpg";
 import washing from "@/assets/product-washing.jpg";
 import geyser from "@/assets/product-geyser.jpg";
 import fan from "@/assets/product-fan.jpg";
+
+// Cooler model images (real product photos)
+import cGlacier150 from "@/assets/coolers/glacier-150.jpg";
+import cSartajDlx135 from "@/assets/coolers/sartaj-dlx-135.jpg";
+import cVaayu21 from "@/assets/coolers/vaayu-21.jpg";
+import cSartajDlx160 from "@/assets/coolers/sartaj-dlx-160.jpg";
+import cSartajDlx170 from "@/assets/coolers/sartaj-dlx-170.jpg";
+import cThar170 from "@/assets/coolers/thar-170.jpg";
+import cEagle120 from "@/assets/coolers/eagle-120-gt.jpg";
+import cZesto110 from "@/assets/coolers/zesto-110-gt.jpg";
+import cLegend26 from "@/assets/coolers/legend-26.jpg";
+import cAura90 from "@/assets/coolers/aura-90-gt.jpg";
+import cLeonardo from "@/assets/coolers/leonardo-krips.jpg";
+import cSultan85 from "@/assets/coolers/sultan-85.jpg";
+import cSultanDlx120 from "@/assets/coolers/sultan-dlx-120.jpg";
+import cSartajDlx140 from "@/assets/coolers/sartaj-dlx-140.jpg";
+import cSartajDlx48 from "@/assets/coolers/sartaj-dlx-48.jpg";
+import cSultanDlx90 from "@/assets/coolers/sultan-dlx-90.jpg";
+import cSartajDlx120 from "@/assets/coolers/sartaj-dlx-120.jpg";
+import cAlexa20 from "@/assets/coolers/alexa-20.jpg";
+import cGenius106 from "@/assets/coolers/genius-106-crm.jpg";
+import cSmartPlus48 from "@/assets/coolers/smart-plus-48.jpg";
+import cGenius101 from "@/assets/coolers/genius-101.jpg";
+import cGeniusTower from "@/assets/coolers/genius-tower.jpg";
+import cGenius100 from "@/assets/coolers/genius-100.jpg";
 
 export type Variant = {
   name: string;
@@ -11,6 +35,7 @@ export type Variant = {
   power?: string;
   highlight: string;
   specs: string[];
+  image?: string;
 };
 
 export type Product = {
@@ -30,8 +55,8 @@ export const products: Product[] = [
     name: "Air Coolers",
     tagline: "Powerful cooling built for Indian summers",
     description:
-      "Energy-efficient desert and personal air coolers with iron body and plastic body variants. High air delivery, large water tanks, and corrosion-resistant build engineered for long summers.",
-    image: cooler,
+      "A complete Softline cooler line-up — desert, personal, tower and silent models. Iron and plastic body variants, honeycomb cooling pads, high air delivery and rust-proof builds engineered for long Indian summers.",
+    image: cThar170,
     features: [
       "Iron Body & Plastic Body Options",
       "High Air Delivery up to 4500 m³/hr",
@@ -49,10 +74,29 @@ export const products: Product[] = [
       { label: "Ideal Room Size", value: "Up to 600 sq ft" },
     ],
     variants: [
-      { name: "Desert Cooler 90L", capacity: "90 Litres", power: "220 W", highlight: "Flagship desert cooler for large rooms", specs: ["Iron body", "Honeycomb pads", "4500 m³/hr air delivery", "Castor wheels"] },
-      { name: "Desert Cooler 65L", capacity: "65 Litres", power: "200 W", highlight: "Balanced cooling for medium halls", specs: ["Iron body", "Honeycomb pads", "3500 m³/hr air delivery", "Auto swing"] },
-      { name: "Personal Cooler 35L", capacity: "35 Litres", power: "170 W", highlight: "Compact cooler for bedrooms", specs: ["Plastic body", "Wood-wool pads", "2200 m³/hr air delivery", "Silent operation"] },
-      { name: "Tower Cooler", capacity: "45 Litres", power: "180 W", highlight: "Slim vertical design for tight spaces", specs: ["Plastic body", "Honeycomb pads", "Remote control", "Ice chamber"] },
+      { name: "Glacier 150", capacity: "150 L", power: "220 W", highlight: "Flagship desert cooler for large halls", specs: ["Iron body", "Honeycomb pads", "High air delivery", "Castor wheels"], image: cGlacier150 },
+      { name: "Thar 170", capacity: "170 L", power: "230 W", highlight: "Double Pump Technology desert cooler", specs: ["Double pump tech", "Honeycomb pads", "Heavy-duty motor", "Large tank"], image: cThar170 },
+      { name: "Sartaj DLX 170", capacity: "170 L", power: "220 W", highlight: "Premium dark-finish desert cooler", specs: ["Iron body", "Honeycomb pads", "Powerful blower", "Castor wheels"], image: cSartajDlx170 },
+      { name: "Sartaj DLX 160", capacity: "160 L", power: "210 W", highlight: "High-capacity desert cooler", specs: ["Iron body", "Honeycomb pads", "Auto swing", "Castor wheels"], image: cSartajDlx160 },
+      { name: "Sartaj DLX 140", capacity: "140 L", power: "200 W", highlight: "Balanced cooling for medium halls", specs: ["Iron body", "Honeycomb pads", "3-speed control", "Castor wheels"], image: cSartajDlx140 },
+      { name: "Sartaj DLX 135", capacity: "135 L", power: "200 W", highlight: "Reliable everyday desert cooler", specs: ["Iron body", "Honeycomb pads", "Powerful fan", "Castor wheels"], image: cSartajDlx135 },
+      { name: "Sartaj DLX 120", capacity: "120 L", power: "190 W", highlight: "Mid-size desert cooler", specs: ["Iron body", "Honeycomb pads", "3 speeds", "Castor wheels"], image: cSartajDlx120 },
+      { name: "Sartaj DLX 48", capacity: "48 L", power: "170 W", highlight: "Compact desert cooler for bedrooms", specs: ["Plastic body", "Honeycomb pads", "Silent operation", "Castor wheels"], image: cSartajDlx48 },
+      { name: "Sultan 85", capacity: "85 L", power: "190 W", highlight: "Silent desert cooler", specs: ["Silent motor", "Honeycomb pads", "Iron body", "Castor wheels"], image: cSultan85 },
+      { name: "Sultan DLX 120", capacity: "120 L", power: "200 W", highlight: "Premium silent desert cooler", specs: ["Silent operation", "Iron body", "Honeycomb pads", "Castor wheels"], image: cSultanDlx120 },
+      { name: "Sultan DLX 90", capacity: "90 L", power: "190 W", highlight: "Silent cooling for medium rooms", specs: ["Silent motor", "Iron body", "Honeycomb pads", "Castor wheels"], image: cSultanDlx90 },
+      { name: "21 Vaayu", capacity: "50 L", power: "180 W", highlight: "Modern grey-finish personal cooler", specs: ["Plastic body", "Honeycomb pads", "Touch controls", "Castor wheels"], image: cVaayu21 },
+      { name: "Eagle 120 GT", capacity: "120 L", power: "200 W", highlight: "Heavy-duty tower-style cooler", specs: ["Iron body", "Honeycomb pads", "Auto swing", "Castor wheels"], image: cEagle120 },
+      { name: "Zesto 110 GT", capacity: "110 L", power: "190 W", highlight: "Stylish desert cooler with metal grille", specs: ["Iron body", "Honeycomb pads", "3 speeds", "Castor wheels"], image: cZesto110 },
+      { name: "Aura 90 GT", capacity: "90 L", power: "180 W", highlight: "Mid-range cooler with premium finish", specs: ["Iron body", "Honeycomb pads", "Auto swing", "Castor wheels"], image: cAura90 },
+      { name: "Legend 26", capacity: "26 L", power: "150 W", highlight: "Compact silent personal cooler", specs: ["Plastic body", "Wood-wool pads", "Silent fan", "Castor wheels"], image: cLegend26 },
+      { name: "Leonardo Krips", capacity: "45 L", power: "170 W", highlight: "Designer personal cooler", specs: ["Plastic body", "Honeycomb pads", "3 speeds", "Castor wheels"], image: cLeonardo },
+      { name: "Alexa 20", capacity: "20 L", power: "140 W", highlight: "Silent next-gen personal cooler", specs: ["Plastic body", "Silent fan", "Honeycomb pads", "Compact footprint"], image: cAlexa20 },
+      { name: "Genius 106 CRM", capacity: "106 L", power: "190 W", highlight: "Chrome-grille premium desert cooler", specs: ["Iron body", "Chrome grille", "Pressure gauge", "Honeycomb pads"], image: cGenius106 },
+      { name: "Genius 101", capacity: "101 L", power: "190 W", highlight: "Powerful desert cooler", specs: ["Iron body", "Honeycomb pads", "High air throw", "Castor wheels"], image: cGenius101 },
+      { name: "Genius 100", capacity: "100 L", power: "185 W", highlight: "Classic desert cooler", specs: ["Iron body", "Honeycomb pads", "Temperature gauge", "3 speeds"], image: cGenius100 },
+      { name: "Genius Tower", capacity: "60 L", power: "175 W", highlight: "Slim tower cooler for tight spaces", specs: ["Lacquer coating", "Honeycomb pads", "Vertical footprint", "3 speeds"], image: cGeniusTower },
+      { name: "Smart Plus 48", capacity: "48 L", power: "170 W", highlight: "Compact next-gen personal cooler", specs: ["Plastic body", "Honeycomb pads", "Temperature gauge", "Silent motor"], image: cSmartPlus48 },
     ],
   },
   {

@@ -114,11 +114,12 @@ function ProductDetail() {
             <div key={v.name} className="group flex flex-col rounded-3xl border border-border bg-card overflow-hidden shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] hover:-translate-y-1 transition-all">
               <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-primary-soft to-surface-soft">
                 <img
-                  src={product.image}
+                  src={v.image ?? product.image}
                   alt={v.name}
                   loading="lazy"
-                  className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="h-full w-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
                 />
+
                 {v.capacity && (
                   <div className="absolute top-3 left-3 rounded-full bg-background/90 backdrop-blur px-3 py-1 text-xs font-semibold border border-border">
                     {v.capacity}
