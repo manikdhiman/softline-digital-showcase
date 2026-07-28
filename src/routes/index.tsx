@@ -105,7 +105,7 @@ function HomePage() {
                   <Link
                     to="/products/$slug"
                     params={{ slug: "air-coolers" }}
-                    className="h-11 w-11 grid place-items-center rounded-full bg-white text-[oklch(0.15_0.05_258)] hover:scale-105 transition-transform"
+                    className="h-11 w-11 grid place-items-center rounded-full bg-white text-[oklch(0.4_0.18_45)] hover:scale-105 transition-transform"
                     aria-label="See cooler"
                   >
                     <ArrowRight className="h-4 w-4" />
