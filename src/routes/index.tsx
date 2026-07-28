@@ -70,7 +70,7 @@ function HomePage() {
             <dl className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6">
               {stats.map((s) => (
                 <div key={s.label} className="border-l border-border/70 pl-4">
-                  <dt className="text-3xl font-bold font-display bg-gradient-to-br from-[oklch(0.9_0.1_230)] to-[oklch(0.6_0.2_250)] bg-clip-text text-transparent">
+                  <dt className="text-3xl font-bold font-display bg-gradient-to-br from-[oklch(0.78_0.18_60)] to-[oklch(0.6_0.22_35)] bg-clip-text text-transparent">
                     {s.value}
                   </dt>
                   <dd className="text-[11px] uppercase tracking-widest text-muted-foreground mt-1">{s.label}</dd>
