@@ -50,7 +50,7 @@ function HomePage() {
             </div>
             <h1 className="mt-6 text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl font-bold tracking-tight">
               Power.{" "}
-              <span className="bg-gradient-to-r from-[oklch(0.85_0.16_220)] via-[oklch(0.72_0.19_245)] to-[oklch(0.55_0.22_260)] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[oklch(0.82_0.17_65)] via-[oklch(0.7_0.2_50)] to-[oklch(0.6_0.22_35)] bg-clip-text text-transparent">
                 Precision.
               </span>{" "}
               Built to last.
