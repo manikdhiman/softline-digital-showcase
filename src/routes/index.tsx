@@ -325,7 +325,7 @@ function HomePage() {
 
       {/* CTA */}
       <section className="container-page py-20">
-        <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-[oklch(0.28_0.1_255)] via-[oklch(0.2_0.08_258)] to-[oklch(0.32_0.14_245)] p-10 md:p-16 text-center">
+        <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-[oklch(0.75_0.18_55)] via-[oklch(0.65_0.21_45)] to-[oklch(0.55_0.22_35)] p-10 md:p-16 text-center">
           <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-primary/40 blur-3xl" />
           <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/40 blur-3xl" />
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px),radial-gradient(circle_at_80%_60%,white_1px,transparent_1px)] [background-size:32px_32px]" />
