@@ -36,7 +36,7 @@ export function Header() {
     >
       <div className="container-page flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[oklch(0.7_0.15_230)] to-[oklch(0.5_0.2_250)] grid place-items-center text-white font-bold shadow-[var(--shadow-glow)]">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[oklch(0.78_0.18_55)] to-[oklch(0.6_0.22_40)] grid place-items-center text-white font-bold shadow-[var(--shadow-glow)]">
             S
           </div>
           <div className="leading-tight">

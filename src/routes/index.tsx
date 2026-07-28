@@ -50,7 +50,7 @@ function HomePage() {
             </div>
             <h1 className="mt-6 text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl font-bold tracking-tight">
               Power.{" "}
-              <span className="bg-gradient-to-r from-[oklch(0.85_0.16_220)] via-[oklch(0.72_0.19_245)] to-[oklch(0.55_0.22_260)] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[oklch(0.82_0.17_65)] via-[oklch(0.7_0.2_50)] to-[oklch(0.6_0.22_35)] bg-clip-text text-transparent">
                 Precision.
               </span>{" "}
               Built to last.
@@ -70,7 +70,7 @@ function HomePage() {
             <dl className="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6">
               {stats.map((s) => (
                 <div key={s.label} className="border-l border-border/70 pl-4">
-                  <dt className="text-3xl font-bold font-display bg-gradient-to-br from-[oklch(0.9_0.1_230)] to-[oklch(0.6_0.2_250)] bg-clip-text text-transparent">
+                  <dt className="text-3xl font-bold font-display bg-gradient-to-br from-[oklch(0.78_0.18_60)] to-[oklch(0.6_0.22_35)] bg-clip-text text-transparent">
                     {s.value}
                   </dt>
                   <dd className="text-[11px] uppercase tracking-widest text-muted-foreground mt-1">{s.label}</dd>
@@ -105,7 +105,7 @@ function HomePage() {
                   <Link
                     to="/products/$slug"
                     params={{ slug: "air-coolers" }}
-                    className="h-11 w-11 grid place-items-center rounded-full bg-white text-[oklch(0.15_0.05_258)] hover:scale-105 transition-transform"
+                    className="h-11 w-11 grid place-items-center rounded-full bg-white text-[oklch(0.4_0.18_45)] hover:scale-105 transition-transform"
                     aria-label="See cooler"
                   >
                     <ArrowRight className="h-4 w-4" />
@@ -325,7 +325,7 @@ function HomePage() {
 
       {/* CTA */}
       <section className="container-page py-20">
-        <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-[oklch(0.28_0.1_255)] via-[oklch(0.2_0.08_258)] to-[oklch(0.32_0.14_245)] p-10 md:p-16 text-center">
+        <div className="relative overflow-hidden rounded-[2rem] border border-primary/30 bg-gradient-to-br from-[oklch(0.75_0.18_55)] via-[oklch(0.65_0.21_45)] to-[oklch(0.55_0.22_35)] p-10 md:p-16 text-center">
           <div className="absolute -top-24 -right-24 h-80 w-80 rounded-full bg-primary/40 blur-3xl" />
           <div className="absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-accent/40 blur-3xl" />
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px),radial-gradient(circle_at_80%_60%,white_1px,transparent_1px)] [background-size:32px_32px]" />
