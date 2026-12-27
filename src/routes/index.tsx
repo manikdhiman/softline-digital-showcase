@@ -34,15 +34,15 @@ function HomePage() {
   return (
     <SiteLayout>
       {/* HERO */}
-      <section className="relative overflow-hidden">
+      <section className="home-hero relative overflow-hidden">
         {/* ambient glow layers */}
         <div className="absolute inset-0 -z-10">
-          <div className="absolute -top-40 -right-40 h-[560px] w-[560px] rounded-full bg-primary/25 blur-[120px]" />
-          <div className="absolute top-40 -left-52 h-[520px] w-[520px] rounded-full bg-accent/40 blur-[120px]" />
+          <div className="home-hero-orb absolute -top-40 -right-40 h-[560px] w-[560px] rounded-full bg-primary/25 blur-[120px]" />
+          <div className="home-hero-orb home-hero-orb--second absolute top-40 -left-52 h-[520px] w-[520px] rounded-full bg-accent/40 blur-[120px]" />
           <div className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(rgba(255,255,255,0.6)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.6)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]" />
         </div>
 
-        <div className="container-page pt-14 pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
+          <div className="container-page home-hero-copy pt-14 pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
@@ -50,7 +50,7 @@ function HomePage() {
             </div>
             <h1 className="mt-6 text-[2.75rem] leading-[1.02] sm:text-6xl lg:text-7xl font-bold tracking-tight">
               Power.{" "}
-              <span className="bg-gradient-to-r from-[oklch(0.82_0.17_65)] via-[oklch(0.7_0.2_50)] to-[oklch(0.6_0.22_35)] bg-clip-text text-transparent">
+              <span className="text-gradient-flow bg-gradient-to-r from-[oklch(0.82_0.17_65)] via-[oklch(0.7_0.2_50)] to-[oklch(0.6_0.22_35)] bg-clip-text text-transparent">
                 Precision.
               </span>{" "}
               Built to last.
@@ -80,7 +80,7 @@ function HomePage() {
           </div>
 
           {/* Hero product showcase */}
-          <div className="relative">
+          <div className="home-hero-showcase relative">
             <div className="absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-primary/40 via-accent/30 to-transparent blur-3xl" />
             <div className="relative rounded-[2rem] border border-border/70 bg-card/60 backdrop-blur-xl p-3 shadow-[var(--shadow-glow)]">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-surface to-background">
@@ -89,7 +89,7 @@ function HomePage() {
                   alt="Softline Industries home appliance collection"
                   width={1200}
                   height={1500}
-                  className="h-full w-full object-cover"
+                  className="hero-product-image h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
 
@@ -196,7 +196,7 @@ function HomePage() {
               key={p.slug}
               to="/products/$slug"
               params={{ slug: p.slug }}
-              className="group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card to-surface p-5 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] transition-all hover:-translate-y-1"
+              className="motion-lift group relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-card to-surface p-5 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-glow)] transition-all hover:-translate-y-1"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-primary-soft to-surface-soft">
                 <img
@@ -232,7 +232,7 @@ function HomePage() {
             { icon: Zap, title: "Energy smart", text: "BLDC fans, 5-star geysers, efficient motors." },
             { icon: HeadphonesIcon, title: "Real support", text: "150+ service centers across India." },
           ].map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-2xl border border-border bg-card/60 backdrop-blur p-6 hover:border-primary/60 transition-colors">
+            <div key={title} className="motion-lift rounded-2xl border border-border bg-card/60 backdrop-blur p-6 hover:border-primary/60 transition-colors">
               <div className="h-11 w-11 grid place-items-center rounded-xl bg-primary/15 text-primary border border-primary/30">
                 <Icon className="h-5 w-5" />
               </div>
@@ -302,7 +302,7 @@ function HomePage() {
             { quote: "The LED TV picture quality is outstanding — colours are vivid and the display is very clear. Great value for money.", name: "Priya Sharma", city: "Panipat", tag: "LED Television", initials: "PS" },
             { quote: "As a Softline dealer, I can confidently say their appliances have the lowest return rate in my store. Customers stay happy.", name: "Amit Patel", city: "Ambala", tag: "Multiple Products", initials: "AP" },
           ].map((t) => (
-            <div key={t.name} className="rounded-3xl border border-border bg-card/70 backdrop-blur p-6 shadow-[var(--shadow-soft)]">
+            <div key={t.name} className="motion-lift rounded-3xl border border-border bg-card/70 backdrop-blur p-6 shadow-[var(--shadow-soft)]">
               <div className="flex gap-0.5 text-primary">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />

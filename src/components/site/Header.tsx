@@ -66,7 +66,7 @@ export function Header() {
                 </Link>
                 {productsOpen && (
                   <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[520px]">
-                    <div className="rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)] p-3 grid grid-cols-2 gap-1">
+                    <div className="products-dropdown rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)] p-3 grid grid-cols-2 gap-1">
                       {products.map((p) => (
                         <Link
                           key={p.slug}
@@ -122,7 +122,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border bg-background">
+        <div className="mobile-menu-panel lg:hidden border-t border-border bg-background">
           <div className="container-page py-4 flex flex-col gap-1">
             {navLinks.map((l) => (
               <Link
