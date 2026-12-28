@@ -30,13 +30,13 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 transition-all ${
         scrolled
-          ? "backdrop-blur-xl bg-background/80 border-b border-border shadow-[0_1px_0_rgba(15,76,129,0.04)]"
+          ? "backdrop-blur-xl bg-background/80 border-b border-border shadow-[0_1px_0_rgba(75,48,30,0.07)]"
           : "bg-transparent"
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[oklch(0.78_0.18_55)] to-[oklch(0.6_0.22_40)] grid place-items-center text-white font-bold shadow-[var(--shadow-glow)]">
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-accent to-primary grid place-items-center text-white font-bold shadow-[var(--shadow-glow)]">
             S
           </div>
           <div className="leading-tight">

@@ -8,7 +8,7 @@ export function Footer() {
       <div className="container-page py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2 mb-4">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[oklch(0.7_0.15_230)] to-[oklch(0.5_0.2_250)] grid place-items-center text-white font-bold">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-accent to-primary grid place-items-center text-white font-bold shadow-[var(--shadow-glow)]">
               S
             </div>
             <div>
